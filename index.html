@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=cc1c7a33">
+  <link rel="stylesheet" href="css/style.css?v=1270c1ce">
 </head>
 <body>
   <div class="progress" aria-hidden="true"></div>
@@ -162,28 +162,66 @@
     </section>
 
     <section class="section" id="compatibilidad">
-      <div class="container split">
-        <div>
+      <div class="container">
+        <div class="section-head">
           <span class="eyebrow">Compatibilidad</span>
-          <h2 style="font-size:clamp(1.9rem,4vw,2.9rem)">Un canopy para tu modelo</h2>
-          <p style="color:var(--ink-soft)">Cada canopy está diseñado para un modelo de pick-up en particular. Estos son los modelos disponibles hoy:</p>
-          <table class="compat-table">
-            <thead><tr><th>Modelo</th><th>Versión / años</th></tr></thead>
-            <tbody>
-          <tr><td>Ford Ranger</td><td>Cabina doble 1995–2012</td></tr>
-          <tr><td>Ford Ranger</td><td>Cabina doble 2013–2024</td></tr>
-          <tr><td>Toyota Hilux</td><td>Cabina doble 2015–2025</td></tr>
-          <tr><td>Toyota Hilux</td><td>Cabina doble 2005–2014</td></tr>
-          <tr><td>Toyota Hilux</td><td>Cabina doble 1994–2004</td></tr>
-          <tr><td>Chevrolet S10</td><td>Cabina simple 1995–2012</td></tr>
-          <tr><td>Chevrolet S10</td><td>Cabina doble 2013–2025</td></tr>
-          <tr><td>Nissan Frontier</td><td>2008–2015</td></tr>
-          <tr><td>Mitsubishi L200 Triton</td><td>2022–2024 <span class=pill>en desarrollo</span></td></tr>
-            </tbody>
-          </table>
-          <p class="note">¿No ves tu pick-up? Consultanos: sumamos modelos según la demanda. Confirmamos la compatibilidad con tu versión antes de que compres.</p>
+          <h2>Un canopy para tu modelo</h2>
+          <p>Cada canopy está diseñado para un modelo de pick-up en particular. Estos son los modelos disponibles hoy.</p>
         </div>
-        <div class="split-media reveal-img"><img src="assets/img/canopy-4.jpg" alt="Toyota Hilux con canopy de acero y puerta trasera levantada" loading="lazy"></div>
+        <div class="models-grid">
+        <figure class="model reveal" style="--d:0.00s">
+          <div class="model-img"><img src="assets/img/models/ranger-1995-2012.jpg" alt="Ford Ranger Cabina doble 1995–2012 (foto de referencia)" loading="lazy" width="900" height="600"></div>
+          <figcaption><strong>Ford Ranger</strong><span>Cabina doble</span><span class="yrs">1995–2012</span></figcaption>
+        </figure>
+        <figure class="model reveal" style="--d:0.08s">
+          <div class="model-img"><img src="assets/img/models/ranger-2013-2024.jpg" alt="Ford Ranger Cabina doble 2013–2024 (foto de referencia)" loading="lazy" width="900" height="600"></div>
+          <figcaption><strong>Ford Ranger</strong><span>Cabina doble</span><span class="yrs">2013–2024</span></figcaption>
+        </figure>
+        <figure class="model reveal" style="--d:0.16s">
+          <div class="model-img"><img src="assets/img/models/hilux-2015-2025.jpg" alt="Toyota Hilux Cabina doble 2015–2025 (foto de referencia)" loading="lazy" width="900" height="600"></div>
+          <figcaption><strong>Toyota Hilux</strong><span>Cabina doble</span><span class="yrs">2015–2025</span></figcaption>
+        </figure>
+        <figure class="model reveal" style="--d:0.00s">
+          <div class="model-img"><img src="assets/img/models/hilux-2005-2014.jpg" alt="Toyota Hilux Cabina doble 2005–2014 (foto de referencia)" loading="lazy" width="900" height="600"></div>
+          <figcaption><strong>Toyota Hilux</strong><span>Cabina doble</span><span class="yrs">2005–2014</span></figcaption>
+        </figure>
+        <figure class="model reveal" style="--d:0.08s">
+          <div class="model-img"><img src="assets/img/models/hilux-1994-2004.jpg" alt="Toyota Hilux Cabina doble 1994–2004 (foto de referencia)" loading="lazy" width="900" height="600"></div>
+          <figcaption><strong>Toyota Hilux</strong><span>Cabina doble</span><span class="yrs">1994–2004</span></figcaption>
+        </figure>
+        <figure class="model reveal" style="--d:0.16s">
+          <div class="model-img"><img src="assets/img/models/s10-1995-2012.jpg" alt="Chevrolet S10 Cabina simple 1995–2012 (foto de referencia)" loading="lazy" width="900" height="600"></div>
+          <figcaption><strong>Chevrolet S10</strong><span>Cabina simple</span><span class="yrs">1995–2012</span></figcaption>
+        </figure>
+        <figure class="model reveal" style="--d:0.00s">
+          <div class="model-img"><img src="assets/img/models/s10-2013-2025.jpg" alt="Chevrolet S10 Cabina doble 2013–2025 (foto de referencia)" loading="lazy" width="900" height="600"></div>
+          <figcaption><strong>Chevrolet S10</strong><span>Cabina doble</span><span class="yrs">2013–2025</span></figcaption>
+        </figure>
+        <figure class="model reveal" style="--d:0.08s">
+          <div class="model-img"><img src="assets/img/models/frontier-2008-2015.jpg" alt="Nissan Frontier 2008–2015 (foto de referencia)" loading="lazy" width="900" height="600"></div>
+          <figcaption><strong>Nissan Frontier</strong><span class="yrs">2008–2015</span></figcaption>
+        </figure>
+        <figure class="model reveal" style="--d:0.16s">
+          <div class="model-img"><img src="assets/img/models/triton-2022-2024.jpg" alt="Mitsubishi L200 Triton 2022–2024 (foto de referencia)" loading="lazy" width="900" height="600"></div>
+          <figcaption><strong>Mitsubishi L200 Triton</strong><span class="yrs">2022–2024</span><em class=pill>en desarrollo</em></figcaption>
+        </figure>
+        </div>
+        <p class="note">¿No ves tu pick-up? Consultanos: sumamos modelos según la demanda. Confirmamos la compatibilidad con tu versión antes de que compres. Las fotos son de referencia y pueden no coincidir exactamente con el año o la versión.</p>
+        <details class="credits">
+          <summary>Créditos de las fotos</summary>
+          <ul>
+          <li>order_242 (Chile) — <a href="https://commons.wikimedia.org/wiki/File:Ford_Ranger_Heritage_2.3_XLT_2010_%2814790098415%29.jpg" target="_blank" rel="noopener">Ford Ranger Heritage 2.3 XLT 2010 (14790098415).jpg</a> · CC BY-SA 2.0</li>
+          <li>NZ Car Freak — <a href="https://commons.wikimedia.org/wiki/File:2015_Ford_Ranger_XLT_Double_Cab_%28New_Zealand%29.jpg" target="_blank" rel="noopener">2015 Ford Ranger XLT Double Cab (New Zealand).jpg</a> · CC BY-SA 4.0</li>
+          <li>Chanokchon — <a href="https://commons.wikimedia.org/wiki/File:2020_Toyota_Hilux_Revo_4x4_Double-Cab_2.8_Rocco.jpg" target="_blank" rel="noopener">2020 Toyota Hilux Revo 4x4 Double-Cab 2.8 Rocco.jpg</a> · CC BY-SA 4.0</li>
+          <li>M 93 — <a href="https://commons.wikimedia.org/wiki/File:Toyota_Hilux_Double_Cab_3.0_D-4D_front.jpg" target="_blank" rel="noopener">Toyota Hilux Double Cab 3.0 D-4D front.jpg</a> · CC BY-SA 3.0</li>
+          <li>BxHxTxCx — <a href="https://commons.wikimedia.org/wiki/File:Toyota_Hilux_%2827363383814%29.jpg" target="_blank" rel="noopener">Toyota Hilux (27363383814).jpg</a> · CC BY-SA 2.0</li>
+          <li>Qwerty242 — <a href="https://commons.wikimedia.org/wiki/File:Chevrolet_S-10_2008.jpg" target="_blank" rel="noopener">Chevrolet S-10 2008.jpg</a> · CC BY-SA 3.0</li>
+          <li>Just a Man — <a href="https://commons.wikimedia.org/wiki/File:2024_Chevrolet_S-10_2.8_CTDI_LTZ_4x4_%28second_facelift%29.jpg" target="_blank" rel="noopener">2024 Chevrolet S-10 2.8 CTDI LTZ 4x4 (second facelift).jpg</a> · CC BY 4.0</li>
+          <li>free photos y art — <a href="https://commons.wikimedia.org/wiki/File:2007_Nissan_Navara_2.5_DCI_Double_Cab_4_WD_%288098050618%29.jpg" target="_blank" rel="noopener">2007 Nissan Navara 2.5 DCI Double Cab 4 WD (8098050618).jpg</a> · CC BY 2.0</li>
+          <li>Oq10pass — <a href="https://commons.wikimedia.org/wiki/File:Mitsubishi_Triton_Double_Cab_GSR_%2724_%281%29.jpg" target="_blank" rel="noopener">Mitsubishi Triton Double Cab GSR &#x27;24 (1).jpg</a> · CC0</li>
+          </ul>
+          <p>Fotos de Wikimedia Commons, usadas bajo sus licencias Creative Commons. Algunas fueron recortadas.</p>
+        </details>
       </div>
     </section>
 

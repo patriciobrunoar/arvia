@@ -67,15 +67,15 @@ PRODUCTS = [
             "División interna de 2 niveles",
         ],
         "models": [
-            ("Ford Ranger", "Cabina doble 1995–2012"),
-            ("Ford Ranger", "Cabina doble 2013–2024"),
-            ("Toyota Hilux", "Cabina doble 2015–2025"),
-            ("Toyota Hilux", "Cabina doble 2005–2014"),
-            ("Toyota Hilux", "Cabina doble 1994–2004"),
-            ("Chevrolet S10", "Cabina simple 1995–2012"),
-            ("Chevrolet S10", "Cabina doble 2013–2025"),
-            ("Nissan Frontier", "2008–2015"),
-            ("Mitsubishi L200 Triton", "2022–2024 · en desarrollo"),
+            ("Ford Ranger", "Cabina doble 1995–2012", "ranger-1995-2012.jpg"),
+            ("Ford Ranger", "Cabina doble 2013–2024", "ranger-2013-2024.jpg"),
+            ("Toyota Hilux", "Cabina doble 2015–2025", "hilux-2015-2025.jpg"),
+            ("Toyota Hilux", "Cabina doble 2005–2014", "hilux-2005-2014.jpg"),
+            ("Toyota Hilux", "Cabina doble 1994–2004", "hilux-1994-2004.jpg"),
+            ("Chevrolet S10", "Cabina simple 1995–2012", "s10-1995-2012.jpg"),
+            ("Chevrolet S10", "Cabina doble 2013–2025", "s10-2013-2025.jpg"),
+            ("Nissan Frontier", "2008–2015", "frontier-2008-2015.jpg"),
+            ("Mitsubishi L200 Triton", "2022–2024 · en desarrollo", "triton-2022-2024.jpg"),
         ],
     },
     {
@@ -234,3 +234,18 @@ STEPS = [
     ("Confirmamos", "Te confirmamos disponibilidad, precio, plazos y forma de entrega."),
     ("A explorar", "Instalalo, cargá el equipo y salí a la ruta."),
 ]
+
+
+# Fotos de referencia de los modelos (Wikimedia Commons). Archivo -> (página en Commons, autor, licencia).
+# Son fotos ilustrativas: pueden no coincidir exactamente con año/versión.
+MODEL_PHOTOS = {
+    "ranger-1995-2012.jpg": ("Ford Ranger Heritage 2.3 XLT 2010 (14790098415).jpg", "order_242 (Chile)", "CC BY-SA 2.0"),
+    "ranger-2013-2024.jpg": ("2015 Ford Ranger XLT Double Cab (New Zealand).jpg", "NZ Car Freak", "CC BY-SA 4.0"),
+    "hilux-2015-2025.jpg": ("2020 Toyota Hilux Revo 4x4 Double-Cab 2.8 Rocco.jpg", "Chanokchon", "CC BY-SA 4.0"),
+    "hilux-2005-2014.jpg": ("Toyota Hilux Double Cab 3.0 D-4D front.jpg", "M 93", "CC BY-SA 3.0"),
+    "hilux-1994-2004.jpg": ("Toyota Hilux (27363383814).jpg", "BxHxTxCx", "CC BY-SA 2.0"),
+    "s10-1995-2012.jpg": ("Chevrolet S-10 2008.jpg", "Qwerty242", "CC BY-SA 3.0"),
+    "s10-2013-2025.jpg": ("2024 Chevrolet S-10 2.8 CTDI LTZ 4x4 (second facelift).jpg", "Just a Man", "CC BY 4.0"),
+    "frontier-2008-2015.jpg": ("2007 Nissan Navara 2.5 DCI Double Cab 4 WD (8098050618).jpg", "free photos & art", "CC BY 2.0"),
+    "triton-2022-2024.jpg": ("Mitsubishi Triton Double Cab GSR '24 (1).jpg", "Oq10pass", "CC0"),
+}

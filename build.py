@@ -9,9 +9,10 @@ import hashlib
 import html
 import json
 import os
+import re
 from urllib.parse import quote
 
-from products import (PRODUCTS, SITE_NAME, STEPS, TAGLINE, WHATSAPP, WHY)
+from products import (MODEL_PHOTOS, PRODUCTS, SITE_NAME, STEPS, TAGLINE, WHATSAPP, WHY)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 e = html.escape
@@ -144,6 +145,16 @@ def nb(s):
     return e(s).replace("pick-up", '<span class="nw">pick-up</span>')
 
 
+def version_html(v):
+    """'Cabina doble 1995–2012 · en desarrollo' -> etiqueta + años en líneas separadas (sin cortar el rango de años)."""
+    base = v.split(" · ")[0]
+    mt = re.search(r"(\d{4}–\d{4})$", base)
+    if not mt:
+        return f"<span>{e(base)}</span>"
+    label = base[: mt.start()].strip()
+    return (f"<span>{e(label)}</span>" if label else "") + f'<span class="yrs">{e(mt.group(1))}</span>'
+
+
 def card(p, root="", i=0):
     return f"""        <a class="card reveal" style="--d:{i * 0.09:.2f}s" href="{root}productos/{p['slug']}.html">
           <div class="card-img">
@@ -169,9 +180,16 @@ def build_home():
     steps = "\n".join(
         f'        <li class="reveal" style="--d:{i * 0.1:.1f}s"><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(STEPS)
     )
-    rows = "\n".join(
-        f'          <tr><td>{e(m)}</td><td>{e(v.split(" · ")[0])}{" <span class=pill>" + e(v.split(" · ")[1]) + "</span>" if " · " in v else ""}</td></tr>'
-        for m, v in canopy["models"]
+    model_cards = "\n".join(
+        f'''        <figure class="model reveal" style="--d:{(i % 3) * 0.08:.2f}s">
+          <div class="model-img"><img src="assets/img/models/{img}" alt="{e(m)} {e(v.split(" · ")[0])} (foto de referencia)" loading="lazy" width="900" height="600"></div>
+          <figcaption><strong>{e(m)}</strong>{version_html(v)}{"<em class=pill>" + e(v.split(" · ")[1]) + "</em>" if " · " in v else ""}</figcaption>
+        </figure>'''
+        for i, (m, v, img) in enumerate(canopy["models"])
+    )
+    credits = "\n".join(
+        f'''          <li>{e(a.replace("&", "y"))} — <a href="https://commons.wikimedia.org/wiki/File:{quote(t.replace(" ", "_"))}" target="_blank" rel="noopener">{e(t)}</a> · {e(l)}</li>'''
+        for f, (t, a, l) in MODEL_PHOTOS.items()
     )
     options = "\n".join(f'          <option>{e(p["name"])}</option>' for p in PRODUCTS)
     body = f"""
@@ -248,20 +266,23 @@ def build_home():
     </section>
 
     <section class="section" id="compatibilidad">
-      <div class="container split">
-        <div>
+      <div class="container">
+        <div class="section-head">
           <span class="eyebrow">Compatibilidad</span>
-          <h2 style="font-size:clamp(1.9rem,4vw,2.9rem)">Un canopy para tu modelo</h2>
-          <p style="color:var(--ink-soft)">Cada canopy está diseñado para un modelo de pick-up en particular. Estos son los modelos disponibles hoy:</p>
-          <table class="compat-table">
-            <thead><tr><th>Modelo</th><th>Versión / años</th></tr></thead>
-            <tbody>
-{rows}
-            </tbody>
-          </table>
-          <p class="note">¿No ves tu pick-up? Consultanos: sumamos modelos según la demanda. Confirmamos la compatibilidad con tu versión antes de que compres.</p>
+          <h2>Un canopy para tu modelo</h2>
+          <p>Cada canopy está diseñado para un modelo de pick-up en particular. Estos son los modelos disponibles hoy.</p>
         </div>
-        <div class="split-media reveal-img"><img src="assets/img/canopy-4.jpg" alt="Toyota Hilux con canopy de acero y puerta trasera levantada" loading="lazy"></div>
+        <div class="models-grid">
+{model_cards}
+        </div>
+        <p class="note">¿No ves tu pick-up? Consultanos: sumamos modelos según la demanda. Confirmamos la compatibilidad con tu versión antes de que compres. Las fotos son de referencia y pueden no coincidir exactamente con el año o la versión.</p>
+        <details class="credits">
+          <summary>Créditos de las fotos</summary>
+          <ul>
+{credits}
+          </ul>
+          <p>Fotos de Wikimedia Commons, usadas bajo sus licencias Creative Commons. Algunas fueron recortadas.</p>
+        </details>
       </div>
     </section>
 
@@ -342,7 +363,7 @@ def build_product(p):
     models = ""
     if p["models"]:
         items = "\n".join(
-            f"            <li><strong>{e(m)}</strong> <small>{e(v)}</small></li>" for m, v in p["models"]
+            f"            <li><strong>{e(m)}</strong> <small>{e(v)}</small></li>" for m, v, _img in p["models"]
         )
         models = f"""
         <div class="pdp-block">

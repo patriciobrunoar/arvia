@@ -18,3 +18,6 @@ python3 -m http.server    # previsualizar en http://localhost:8000
 - Cargar el número real de WhatsApp en `products.py` (`WHATSAPP`).
 - Reemplazar las fotos provisorias (tomadas del catálogo de Tendaro, algunas con su marca) por fotos propias.
 - Agregar precios, plazos de entrega a Argentina, garantía y datos de contacto reales.
+
+## Fotos de modelos
+Las fotos de la sección "Compatibilidad" son de Wikimedia Commons (licencias CC). Los créditos están en `MODEL_PHOTOS` (products.py) y se muestran en el sitio. Reemplazalas por fotos propias cuando las tengas.
