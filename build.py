@@ -281,7 +281,7 @@ def build_home():
           <ul>
 {credits}
           </ul>
-          <p>Fotos de Wikimedia Commons, usadas bajo sus licencias Creative Commons. Algunas fueron recortadas.</p>
+          <p>Fotos de Wikimedia Commons, usadas bajo sus licencias Creative Commons. Fueron recortadas y recoloreadas en el cobre de Arvia.</p>
         </details>
       </div>
     </section>
