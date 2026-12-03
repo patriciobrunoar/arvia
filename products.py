@@ -19,7 +19,7 @@ PRODUCTS = [
         "name": "Canopy de acero para pick-ups",
         "short_name": "Canopy",
         "category": "Canopys y cúpulas",
-        "badge": "Hecho a pedido",
+        "badge": "Disponible",
         "card_text": "Cúpula de acero y aluminio, de bajo peso, con proyecto individual para cada modelo de pick-up.",
         "sub": "Cúpula de acero y aluminio, diseñada a medida para tu pick-up.",
         "intro": (
@@ -27,7 +27,7 @@ PRODUCTS = [
             "puertas laterales altas para acceder cómodo a todo el interior de la caja. "
             "Ganás un espacio cubierto para proteger el equipaje y darle versatilidad a la caja."
         ),
-        "note": "Producto fabricado a pedido según cada vehículo. Consultanos el plazo.",
+        "note": "Consultanos disponibilidad y modelos. Confirmamos la compatibilidad con tu pick-up.",
         "image": "canopy-g73.jpg",
         "gallery": [
             ("canopy-g73.jpg", "Canopy de acero color arena con carpa de techo, puertas laterales abiertas"),
@@ -56,7 +56,7 @@ PRODUCTS = [
             ("Altura", "550 mm o 650 mm (a elección del cliente)"),
             ("Largo y ancho", "Variables según el modelo de pick-up"),
             ("Materiales", "Acero y aluminio"),
-            ("Fabricación", "A pedido, proyecto individual por modelo"),
+            ("Diseño", "Proyecto individual por modelo de pick-up"),
         ],
         "options_title": "Opcionales",
         "options": [
@@ -83,7 +83,7 @@ PRODUCTS = [
         "name": "Canoper 160",
         "short_name": "Canoper 160",
         "category": "Canopers · Carpas de techo",
-        "badge": "Hecho a pedido",
+        "badge": "Disponible",
         "card_text": "Canopy y camper en un solo equipo: carpa de techo rígida de acero para la caja de tu pick-up.",
         "sub": "Canopy y camper en un solo equipo: tu pick-up lista para acampar.",
         "intro": (
@@ -91,7 +91,7 @@ PRODUCTS = [
             "monta sobre la caja. Estructura de acero galvanizado, tres puertas de acceso y cierres "
             "herméticos para viajar liviano y acampar donde quieras."
         ),
-        "note": "Producto fabricado a pedido. Consultanos el plazo.",
+        "note": "Consultanos disponibilidad, plazos de entrega y formas de pago.",
         "image": "canoper-1.jpg",
         "gallery": [
             ("canoper-1.jpg", "Canoper 160 con la carpa desplegada sobre una pick-up blanca"),
@@ -130,7 +130,7 @@ PRODUCTS = [
         "name": "Rack de caja para Fiat Toro",
         "short_name": "Rack Fiat Toro",
         "category": "Racks de caja",
-        "badge": "A medida",
+        "badge": "Para Fiat Toro",
         "card_text": "Rack de acero galvanizado hecho a medida para la Fiat Toro, ideal para carpas de techo.",
         "sub": "Robusto, galvanizado y hecho a medida para tu Fiat Toro.",
         "intro": (
@@ -144,7 +144,7 @@ PRODUCTS = [
             "transporte de distintas cargas. Sirve para instalar una carpa de techo, ampliar la "
             "capacidad de carga o usarlo como portaequipajes para equipos de camping y materiales de trabajo."
         ),
-        "note": "Producto fabricado a pedido según el vehículo. Consultanos el plazo.",
+        "note": "Consultanos disponibilidad. Es una pieza específica para la Fiat Toro.",
         "image": "toro-3.jpg",
         "gallery": [
             ("toro-3.jpg", "Detalle del rack de caja instalado en una Fiat Toro"),
@@ -181,7 +181,7 @@ PRODUCTS = [
         "name": "Rack de caja alto para pick-ups medianas",
         "short_name": "Rack pick-ups medianas",
         "category": "Racks de caja",
-        "badge": "Plazo 10 días",
+        "badge": "Pick-ups medianas",
         "card_text": "Rack alto de acero galvanizado con capacidad de 150 kg dinámicos y 360 kg estáticos.",
         "sub": "Rack robusto y fácil de instalar, pensado para carpas de techo.",
         "intro": (
@@ -189,7 +189,7 @@ PRODUCTS = [
             "encastres, cerchas y barras de refuerzo ayuda a distribuir mejor el peso. "
             "Pensado para quienes necesitan una estructura robusta y fácil de instalar."
         ),
-        "note": "Plazo de fabricación: 10 días.",
+        "note": "Consultanos disponibilidad, plazos de entrega y formas de pago.",
         "image": "medias-4.jpg",
         "gallery": [
             ("medias-4.jpg", "Detalle del panel perforado con el logo grabado"),
@@ -214,7 +214,6 @@ PRODUCTS = [
             ("Largo interno", "1000 mm"),
             ("Material", "Acero carbono galvanizado"),
             ("Terminación", "Pintura electrostática"),
-            ("Plazo de fabricación", "10 días"),
         ],
         "options_title": None,
         "options": [],
@@ -224,7 +223,7 @@ PRODUCTS = [
 
 WHY = [
     ("Acero galvanizado", "Estructuras de acero con tratamiento galvanizado y pintura electrostática, pensadas para durar y resistir la oxidación."),
-    ("A medida de tu pick-up", "Proyectos individuales por modelo para que cada pieza encastre como corresponde."),
+    ("A medida de tu pick-up", "Piezas diseñadas por modelo de pick-up para que encastren como corresponde."),
     ("Instalación simple", "Fijación en los puntos originales de la camioneta, sin vueltas."),
     ("Listo para la aventura", "Canopys, carpas de techo y racks que trabajan juntos: más espacio, más protección, más kilómetros."),
 ]
@@ -232,6 +231,6 @@ WHY = [
 STEPS = [
     ("Elegí tu equipo", "Mirá los productos y quedate con el que mejor se adapte a tu forma de viajar."),
     ("Consultanos", "Contanos marca, modelo y año de tu pick-up para confirmar la compatibilidad."),
-    ("Lo fabricamos", "Cada pieza se produce a pedido. Te confirmamos plazos y entrega."),
+    ("Confirmamos", "Te confirmamos disponibilidad, precio, plazos y forma de entrega."),
     ("A explorar", "Instalalo, cargá el equipo y salí a la ruta."),
 ]

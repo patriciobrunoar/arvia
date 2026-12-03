@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ARVIA — Nacidos para explorar | Canopys, cúpulas y racks para pick-ups</title>
-  <meta name="description" content="Canopys, cúpulas, canopers y racks de caja de acero para pick-ups, fabricados en Brasil. Hechos a medida para Hilux, Ranger, S10, Frontier y Fiat Toro.">
+  <meta name="description" content="Canopys, cúpulas, canopers y racks de caja de acero para pick-ups, fabricados en Brasil. Para Hilux, Ranger, S10, Frontier y Fiat Toro.">
   <meta name="theme-color" content="#fbf6f3">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="ARVIA">
   <meta property="og:title" content="ARVIA — Nacidos para explorar | Canopys, cúpulas y racks para pick-ups">
-  <meta property="og:description" content="Canopys, cúpulas, canopers y racks de caja de acero para pick-ups, fabricados en Brasil. Hechos a medida para Hilux, Ranger, S10, Frontier y Fiat Toro.">
+  <meta property="og:description" content="Canopys, cúpulas, canopers y racks de caja de acero para pick-ups, fabricados en Brasil. Para Hilux, Ranger, S10, Frontier y Fiat Toro.">
   <meta property="og:image" content="assets/img/canopy-g72.jpg">
   <link rel="icon" type="image/png" href="assets/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <div class="progress" aria-hidden="true"></div>
   <a class="sr-only" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="container header-inner">
@@ -39,22 +40,34 @@
   <main id="contenido">
 
     <section class="hero">
-      <div class="hero-media"><img src="assets/img/canopy-g72.jpg" alt="Pick-up con canopy de acero y carpa de techo, puertas laterales abiertas" fetchpriority="high"></div>
-      <div class="container hero-inner">
-        <span class="eyebrow">Canopys · Carpas de techo · Racks</span>
-        <h1>Nacidos para <em>explorar</em></h1>
-        <p class="lead">Canopys, cúpulas y racks de acero para tu pick-up, fabricados en Brasil. Más espacio, más protección y más aventura en cada viaje.</p>
-        <div class="hero-actions">
+      <div class="hero-media" data-parallax="0.22"><img src="assets/img/canopy-g72.jpg" alt="Pick-up con canopy de acero y carpa de techo, puertas laterales abiertas" fetchpriority="high"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner" data-hero-content>
+        <span class="eyebrow fx" style="--d:.15s">Canopys · Carpas de techo · Racks</span>
+        <h1 aria-label="Nacidos para explorar">
+          <span class="line" aria-hidden="true"><span style="--d:.3s">Nacidos para</span></span>
+          <span class="line" aria-hidden="true"><span style="--d:.45s"><em>explorar</em></span></span>
+        </h1>
+        <p class="lead fx" style="--d:.7s">Canopys, cúpulas y racks de acero para tu pick-up, fabricados en Brasil. Más espacio, más protección y más aventura en cada viaje.</p>
+        <div class="hero-actions fx" style="--d:.9s">
           <a class="btn btn--primary" href="#productos">Ver productos</a>
           <a class="btn btn--ghost btn--light" href="#contacto">Pedir presupuesto</a>
         </div>
       </div>
+      <a class="scroll-cue" href="#productos" aria-label="Ir a los productos"><span></span></a>
       <div class="hero-strip"><ul>
-        <li>Acero galvanizado</li><li>A medida por modelo</li><li>Instalación simple</li><li>Hecho en Brasil</li>
+        <li>Acero galvanizado</li><li>Diseñado por modelo</li><li>Instalación simple</li><li>Hecho en Brasil</li>
       </ul></div>
     </section>
 
-    <section class="section" id="productos">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Nacidos para explorar</span><i>◆</i><span class="o">Canopys</span><i>◆</i><span>Carpas de techo</span><i>◆</i><span class="o">Racks de caja</span><i>◆</i>
+        <span>Nacidos para explorar</span><i>◆</i><span class="o">Canopys</span><i>◆</i><span>Carpas de techo</span><i>◆</i><span class="o">Racks de caja</span><i>◆</i>
+      </div>
+    </div>
+
+    <section class="section section--topo" id="productos">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Catálogo</span>
@@ -62,10 +75,10 @@
           <p>Canopys, canopers y racks de caja: fabricados en acero, pensados para viajar y acampar.</p>
         </div>
         <div class="product-grid">
-        <a class="card reveal" href="productos/canopy-para-pickups.html">
+        <a class="card reveal" style="--d:0.00s" href="productos/canopy-para-pickups.html">
           <div class="card-img">
             <img src="assets/img/canopy-g73.jpg" alt="Canopy de acero color arena con carpa de techo, puertas laterales abiertas" loading="lazy" width="800" height="600">
-            <span class="tag">Hecho a pedido</span>
+            <span class="tag">Disponible</span>
           </div>
           <div class="card-body">
             <span class="card-cat">Canopys y cúpulas</span>
@@ -74,10 +87,10 @@
             <span class="card-link">Ver detalle</span>
           </div>
         </a>
-        <a class="card reveal" href="productos/canoper-160.html">
+        <a class="card reveal" style="--d:0.09s" href="productos/canoper-160.html">
           <div class="card-img">
             <img src="assets/img/canoper-1.jpg" alt="Canoper 160 con la carpa desplegada sobre una pick-up blanca" loading="lazy" width="800" height="600">
-            <span class="tag">Hecho a pedido</span>
+            <span class="tag">Disponible</span>
           </div>
           <div class="card-body">
             <span class="card-cat">Canopers · Carpas de techo</span>
@@ -86,10 +99,10 @@
             <span class="card-link">Ver detalle</span>
           </div>
         </a>
-        <a class="card reveal" href="productos/rack-de-caja-fiat-toro.html">
+        <a class="card reveal" style="--d:0.18s" href="productos/rack-de-caja-fiat-toro.html">
           <div class="card-img">
             <img src="assets/img/toro-3.jpg" alt="Detalle del rack de caja instalado en una Fiat Toro" loading="lazy" width="800" height="600">
-            <span class="tag">A medida</span>
+            <span class="tag">Para Fiat Toro</span>
           </div>
           <div class="card-body">
             <span class="card-cat">Racks de caja</span>
@@ -98,10 +111,10 @@
             <span class="card-link">Ver detalle</span>
           </div>
         </a>
-        <a class="card reveal" href="productos/rack-de-caja-pickups-medianas.html">
+        <a class="card reveal" style="--d:0.27s" href="productos/rack-de-caja-pickups-medianas.html">
           <div class="card-img">
             <img src="assets/img/medias-4.jpg" alt="Detalle del panel perforado con el logo grabado" loading="lazy" width="800" height="600">
-            <span class="tag">Plazo 10 días</span>
+            <span class="tag">Pick-ups medianas</span>
           </div>
           <div class="card-body">
             <span class="card-cat">Racks de caja</span>
@@ -114,7 +127,17 @@
       </div>
     </section>
 
-    <section class="section section--dark" id="por-que-arvia">
+    <section class="stats">
+      <div class="container stats-grid">
+        <div class="stat reveal"><b data-count="9">9</b><span>modelos de pick-up con canopy</span></div>
+        <div class="stat reveal" style="--d:.1s"><b data-count="150" data-suffix=" kg">150 kg</b><span>de carga dinámica en el rack alto</span></div>
+        <div class="stat reveal" style="--d:.2s"><b data-count="360" data-suffix=" kg">360 kg</b><span>de carga estática en el rack alto</span></div>
+        <div class="stat reveal" style="--d:.3s"><b data-count="3">3</b><span>puertas de acceso en el Canoper 160</span></div>
+      </div>
+    </section>
+
+    <section class="section section--dark section--topo-light" id="por-que-arvia">
+      <img class="watermark" src="assets/brand/logo-mark-light.png" alt="" aria-hidden="true" data-parallax="-0.12" width="543" height="368">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Por qué Arvia</span>
@@ -122,11 +145,19 @@
           <p>Trabajamos con fabricantes brasileños de equipamiento para pick-ups: piezas robustas, bien terminadas y pensadas para cada modelo.</p>
         </div>
         <div class="features">
-        <div class="feature reveal"><span class="num">01</span><h3>Acero galvanizado</h3><p>Estructuras de acero con tratamiento galvanizado y pintura electrostática, pensadas para durar y resistir la oxidación.</p></div>
-        <div class="feature reveal"><span class="num">02</span><h3>A medida de tu pick-up</h3><p>Proyectos individuales por modelo para que cada pieza encastre como corresponde.</p></div>
-        <div class="feature reveal"><span class="num">03</span><h3>Instalación simple</h3><p>Fijación en los puntos originales de la camioneta, sin vueltas.</p></div>
-        <div class="feature reveal"><span class="num">04</span><h3>Listo para la aventura</h3><p>Canopys, carpas de techo y racks que trabajan juntos: más espacio, más protección, más kilómetros.</p></div>
+        <div class="feature reveal" style="--d:0.0s"><span class="num">01</span><h3>Acero galvanizado</h3><p>Estructuras de acero con tratamiento galvanizado y pintura electrostática, pensadas para durar y resistir la oxidación.</p></div>
+        <div class="feature reveal" style="--d:0.1s"><span class="num">02</span><h3>A medida de tu pick-up</h3><p>Piezas diseñadas por modelo de pick-up para que encastren como corresponde.</p></div>
+        <div class="feature reveal" style="--d:0.2s"><span class="num">03</span><h3>Instalación simple</h3><p>Fijación en los puntos originales de la camioneta, sin vueltas.</p></div>
+        <div class="feature reveal" style="--d:0.3s"><span class="num">04</span><h3>Listo para la aventura</h3><p>Canopys, carpas de techo y racks que trabajan juntos: más espacio, más protección, más kilómetros.</p></div>
         </div>
+      </div>
+    </section>
+
+    <section class="band" aria-label="Arvia">
+      <div class="band-media" data-parallax="0.18"><img src="assets/img/canoper-5.jpg" alt="Pick-up blanca con Canoper instalado frente a un galpón" loading="lazy"></div>
+      <div class="container band-inner">
+        <span class="eyebrow">Arvia</span>
+        <h2 class="reveal">Donde termina el asfalto, <em>empieza la aventura.</em></h2>
       </div>
     </section>
 
@@ -134,8 +165,8 @@
       <div class="container split">
         <div>
           <span class="eyebrow">Compatibilidad</span>
-          <h2 style="font-size:clamp(1.9rem,4vw,2.9rem)">Canopy a medida para tu modelo</h2>
-          <p style="color:var(--ink-soft)">Cada canopy se proyecta de forma individual. Estos son los modelos disponibles hoy:</p>
+          <h2 style="font-size:clamp(1.9rem,4vw,2.9rem)">Un canopy para tu modelo</h2>
+          <p style="color:var(--ink-soft)">Cada canopy está diseñado para un modelo de pick-up en particular. Estos son los modelos disponibles hoy:</p>
           <table class="compat-table">
             <thead><tr><th>Modelo</th><th>Versión / años</th></tr></thead>
             <tbody>
@@ -150,23 +181,23 @@
           <tr><td>Mitsubishi L200 Triton</td><td>2022–2024 <span class=pill>en desarrollo</span></td></tr>
             </tbody>
           </table>
-          <p class="note">¿No ves tu pick-up? Consultanos: sumamos modelos según la demanda. Confirmamos la compatibilidad con tu versión antes de fabricar.</p>
+          <p class="note">¿No ves tu pick-up? Consultanos: sumamos modelos según la demanda. Confirmamos la compatibilidad con tu versión antes de que compres.</p>
         </div>
-        <div class="split-media reveal"><img src="assets/img/canopy-4.jpg" alt="Toyota Hilux con canopy de acero y puerta trasera levantada" loading="lazy"></div>
+        <div class="split-media reveal-img"><img src="assets/img/canopy-4.jpg" alt="Toyota Hilux con canopy de acero y puerta trasera levantada" loading="lazy"></div>
       </div>
     </section>
 
-    <section class="section section--soft" id="como-comprar">
+    <section class="section section--soft section--topo" id="como-comprar">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Cómo comprar</span>
           <h2>De tu consulta a la ruta</h2>
         </div>
         <ol class="steps">
-        <li class="reveal"><h3>Elegí tu equipo</h3><p>Mirá los productos y quedate con el que mejor se adapte a tu forma de viajar.</p></li>
-        <li class="reveal"><h3>Consultanos</h3><p>Contanos marca, modelo y año de tu pick-up para confirmar la compatibilidad.</p></li>
-        <li class="reveal"><h3>Lo fabricamos</h3><p>Cada pieza se produce a pedido. Te confirmamos plazos y entrega.</p></li>
-        <li class="reveal"><h3>A explorar</h3><p>Instalalo, cargá el equipo y salí a la ruta.</p></li>
+        <li class="reveal" style="--d:0.0s"><h3>Elegí tu equipo</h3><p>Mirá los productos y quedate con el que mejor se adapte a tu forma de viajar.</p></li>
+        <li class="reveal" style="--d:0.1s"><h3>Consultanos</h3><p>Contanos marca, modelo y año de tu pick-up para confirmar la compatibilidad.</p></li>
+        <li class="reveal" style="--d:0.2s"><h3>Confirmamos</h3><p>Te confirmamos disponibilidad, precio, plazos y forma de entrega.</p></li>
+        <li class="reveal" style="--d:0.3s"><h3>A explorar</h3><p>Instalalo, cargá el equipo y salí a la ruta.</p></li>
         </ol>
       </div>
     </section>

@@ -58,6 +58,7 @@ def page(*, title, desc, body, root="", og_image="assets/img/canopy-g73.jpg", js
   <link rel="stylesheet" href="{root}css/style.css">{ld}
 </head>
 <body>
+  <div class="progress" aria-hidden="true"></div>
   <a class="sr-only" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="container header-inner">
@@ -111,8 +112,8 @@ def page(*, title, desc, body, root="", og_image="assets/img/canopy-g73.jpg", js
 """
 
 
-def card(p, root=""):
-    return f"""        <a class="card reveal" href="{root}productos/{p['slug']}.html">
+def card(p, root="", i=0):
+    return f"""        <a class="card reveal" style="--d:{i * 0.09:.2f}s" href="{root}productos/{p['slug']}.html">
           <div class="card-img">
             <img src="{root}assets/img/{p['image']}" alt="{e(p['gallery'][0][1])}" loading="lazy" width="800" height="600">
             <span class="tag">{e(p['badge'])}</span>
@@ -128,12 +129,14 @@ def card(p, root=""):
 
 def build_home():
     canopy = PRODUCTS[0]
-    cards = "\n".join(card(p) for p in PRODUCTS)
+    cards = "\n".join(card(p, "", i) for i, p in enumerate(PRODUCTS))
     why = "\n".join(
-        f'        <div class="feature reveal"><span class="num">0{i}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>'
+        f'        <div class="feature reveal" style="--d:{(i - 1) * 0.1:.1f}s"><span class="num">0{i}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>'
         for i, (t, d) in enumerate(WHY, 1)
     )
-    steps = "\n".join(f'        <li class="reveal"><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in STEPS)
+    steps = "\n".join(
+        f'        <li class="reveal" style="--d:{i * 0.1:.1f}s"><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(STEPS)
+    )
     rows = "\n".join(
         f'          <tr><td>{e(m)}</td><td>{e(v.split(" · ")[0])}{" <span class=pill>" + e(v.split(" · ")[1]) + "</span>" if " · " in v else ""}</td></tr>'
         for m, v in canopy["models"]
@@ -141,22 +144,34 @@ def build_home():
     options = "\n".join(f'          <option>{e(p["name"])}</option>' for p in PRODUCTS)
     body = f"""
     <section class="hero">
-      <div class="hero-media"><img src="assets/img/canopy-g72.jpg" alt="Pick-up con canopy de acero y carpa de techo, puertas laterales abiertas" fetchpriority="high"></div>
-      <div class="container hero-inner">
-        <span class="eyebrow">Canopys · Carpas de techo · Racks</span>
-        <h1>Nacidos para <em>explorar</em></h1>
-        <p class="lead">Canopys, cúpulas y racks de acero para tu pick-up, fabricados en Brasil. Más espacio, más protección y más aventura en cada viaje.</p>
-        <div class="hero-actions">
+      <div class="hero-media" data-parallax="0.22"><img src="assets/img/canopy-g72.jpg" alt="Pick-up con canopy de acero y carpa de techo, puertas laterales abiertas" fetchpriority="high"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner" data-hero-content>
+        <span class="eyebrow fx" style="--d:.15s">Canopys · Carpas de techo · Racks</span>
+        <h1 aria-label="Nacidos para explorar">
+          <span class="line" aria-hidden="true"><span style="--d:.3s">Nacidos para</span></span>
+          <span class="line" aria-hidden="true"><span style="--d:.45s"><em>explorar</em></span></span>
+        </h1>
+        <p class="lead fx" style="--d:.7s">Canopys, cúpulas y racks de acero para tu pick-up, fabricados en Brasil. Más espacio, más protección y más aventura en cada viaje.</p>
+        <div class="hero-actions fx" style="--d:.9s">
           <a class="btn btn--primary" href="#productos">Ver productos</a>
           <a class="btn btn--ghost btn--light" href="#contacto">Pedir presupuesto</a>
         </div>
       </div>
+      <a class="scroll-cue" href="#productos" aria-label="Ir a los productos"><span></span></a>
       <div class="hero-strip"><ul>
-        <li>Acero galvanizado</li><li>A medida por modelo</li><li>Instalación simple</li><li>Hecho en Brasil</li>
+        <li>Acero galvanizado</li><li>Diseñado por modelo</li><li>Instalación simple</li><li>Hecho en Brasil</li>
       </ul></div>
     </section>
 
-    <section class="section" id="productos">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Nacidos para explorar</span><i>◆</i><span class="o">Canopys</span><i>◆</i><span>Carpas de techo</span><i>◆</i><span class="o">Racks de caja</span><i>◆</i>
+        <span>Nacidos para explorar</span><i>◆</i><span class="o">Canopys</span><i>◆</i><span>Carpas de techo</span><i>◆</i><span class="o">Racks de caja</span><i>◆</i>
+      </div>
+    </div>
+
+    <section class="section section--topo" id="productos">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Catálogo</span>
@@ -169,7 +184,17 @@ def build_home():
       </div>
     </section>
 
-    <section class="section section--dark" id="por-que-arvia">
+    <section class="stats">
+      <div class="container stats-grid">
+        <div class="stat reveal"><b data-count="9">9</b><span>modelos de pick-up con canopy</span></div>
+        <div class="stat reveal" style="--d:.1s"><b data-count="150" data-suffix=" kg">150 kg</b><span>de carga dinámica en el rack alto</span></div>
+        <div class="stat reveal" style="--d:.2s"><b data-count="360" data-suffix=" kg">360 kg</b><span>de carga estática en el rack alto</span></div>
+        <div class="stat reveal" style="--d:.3s"><b data-count="3">3</b><span>puertas de acceso en el Canoper 160</span></div>
+      </div>
+    </section>
+
+    <section class="section section--dark section--topo-light" id="por-que-arvia">
+      <img class="watermark" src="assets/brand/logo-mark-light.png" alt="" aria-hidden="true" data-parallax="-0.12" width="543" height="368">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Por qué Arvia</span>
@@ -182,25 +207,33 @@ def build_home():
       </div>
     </section>
 
+    <section class="band" aria-label="Arvia">
+      <div class="band-media" data-parallax="0.18"><img src="assets/img/canoper-5.jpg" alt="Pick-up blanca con Canoper instalado frente a un galpón" loading="lazy"></div>
+      <div class="container band-inner">
+        <span class="eyebrow">Arvia</span>
+        <h2 class="reveal">Donde termina el asfalto, <em>empieza la aventura.</em></h2>
+      </div>
+    </section>
+
     <section class="section" id="compatibilidad">
       <div class="container split">
         <div>
           <span class="eyebrow">Compatibilidad</span>
-          <h2 style="font-size:clamp(1.9rem,4vw,2.9rem)">Canopy a medida para tu modelo</h2>
-          <p style="color:var(--ink-soft)">Cada canopy se proyecta de forma individual. Estos son los modelos disponibles hoy:</p>
+          <h2 style="font-size:clamp(1.9rem,4vw,2.9rem)">Un canopy para tu modelo</h2>
+          <p style="color:var(--ink-soft)">Cada canopy está diseñado para un modelo de pick-up en particular. Estos son los modelos disponibles hoy:</p>
           <table class="compat-table">
             <thead><tr><th>Modelo</th><th>Versión / años</th></tr></thead>
             <tbody>
 {rows}
             </tbody>
           </table>
-          <p class="note">¿No ves tu pick-up? Consultanos: sumamos modelos según la demanda. Confirmamos la compatibilidad con tu versión antes de fabricar.</p>
+          <p class="note">¿No ves tu pick-up? Consultanos: sumamos modelos según la demanda. Confirmamos la compatibilidad con tu versión antes de que compres.</p>
         </div>
-        <div class="split-media reveal"><img src="assets/img/canopy-4.jpg" alt="Toyota Hilux con canopy de acero y puerta trasera levantada" loading="lazy"></div>
+        <div class="split-media reveal-img"><img src="assets/img/canopy-4.jpg" alt="Toyota Hilux con canopy de acero y puerta trasera levantada" loading="lazy"></div>
       </div>
     </section>
 
-    <section class="section section--soft" id="como-comprar">
+    <section class="section section--soft section--topo" id="como-comprar">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Cómo comprar</span>
@@ -249,7 +282,7 @@ def build_home():
 """
     return page(
         title="ARVIA — Nacidos para explorar | Canopys, cúpulas y racks para pick-ups",
-        desc="Canopys, cúpulas, canopers y racks de caja de acero para pick-ups, fabricados en Brasil. Hechos a medida para Hilux, Ranger, S10, Frontier y Fiat Toro.",
+        desc="Canopys, cúpulas, canopers y racks de caja de acero para pick-ups, fabricados en Brasil. Para Hilux, Ranger, S10, Frontier y Fiat Toro.",
         body=body,
         og_image="assets/img/canopy-g72.jpg",
     )
@@ -289,7 +322,7 @@ def build_product(p):
         </div>"""
     extra = f"<p>{e(p['extra'])}</p>" if p.get("extra") else ""
     related = [q for q in PRODUCTS if q["slug"] != p["slug"]]
-    rel_cards = "\n".join(card(q, root) for q in related)
+    rel_cards = "\n".join(card(q, root, i) for i, q in enumerate(related))
     msg = f"Hola! Quiero consultar por el producto «{p['name']}» de Arvia."
     jsonld = {
         "@context": "https://schema.org",
