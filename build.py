@@ -31,6 +31,19 @@ WA_ICON = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pat
 MENU_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'
              '<path d="M4 7h16M4 12h16M4 17h16"/></svg>')
 
+# Íconos de línea (24x24) para "Por qué Arvia"; pathLength=1 permite animar el trazo.
+_S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'
+WHY_ICONS = [
+    # escudo con tilde: acero galvanizado
+    f'<svg {_S}><path pathLength="1" d="M12 3l7.5 3v5.5c0 4.6-3.1 8.3-7.5 9.9-4.4-1.6-7.5-5.3-7.5-9.9V6L12 3z"/><path pathLength="1" d="M8.6 12.2l2.3 2.3 4.5-4.7"/></svg>',
+    # pick-up: a medida de tu pick-up
+    f'<svg {_S}><path pathLength="1" d="M2.5 16.5v-3.4l2.6-.9 1.7-3.7h6.1l1.9 3.6h4.7l2 1.4v3"/><path pathLength="1" d="M2.5 16.5h2.1M9.4 16.5h5.2M19.4 16.5h2.1"/><circle pathLength="1" cx="7" cy="17" r="2.4"/><circle pathLength="1" cx="17" cy="17" r="2.4"/></svg>',
+    # llave: instalación simple
+    f'<svg {_S}><path pathLength="1" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/></svg>',
+    # brújula: listo para la aventura
+    f'<svg {_S}><circle pathLength="1" cx="12" cy="12" r="9.5"/><path pathLength="1" d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>',
+]
+
 
 def wa_link(text):
     return f"https://wa.me/{WHATSAPP}?text={quote(text)}"
@@ -150,7 +163,7 @@ def build_home():
     canopy = PRODUCTS[0]
     cards = "\n".join(card(p, "", i) for i, p in enumerate(PRODUCTS))
     why = "\n".join(
-        f'        <div class="feature reveal" style="--d:{(i - 1) * 0.1:.1f}s"><span class="num">0{i}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>'
+        f'        <div class="feature reveal" style="--d:{(i - 1) * 0.1:.1f}s"><span class="icon">{WHY_ICONS[i - 1]}</span><span class="num">0{i}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>'
         for i, (t, d) in enumerate(WHY, 1)
     )
     steps = "\n".join(
