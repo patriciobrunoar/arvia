@@ -123,6 +123,11 @@ def page(*, title, desc, body, root="", og_image="assets/img/canopy-g73.jpg", js
 """
 
 
+def nb(s):
+    """Escapa y evita que 'pick-up(s)' se corte en el guion al saltar de línea."""
+    return e(s).replace("pick-up", '<span class="nw">pick-up</span>')
+
+
 def card(p, root="", i=0):
     return f"""        <a class="card reveal" style="--d:{i * 0.09:.2f}s" href="{root}productos/{p['slug']}.html">
           <div class="card-img">
@@ -131,7 +136,7 @@ def card(p, root="", i=0):
           </div>
           <div class="card-body">
             <span class="card-cat">{e(p['category'])}</span>
-            <h3>{e(p['name'])}</h3>
+            <h3>{nb(p['name'])}</h3>
             <p>{e(p['card_text'])}</p>
             <span class="card-link">Ver detalle</span>
           </div>
@@ -267,7 +272,7 @@ def build_home():
         <form class="form" id="consulta" novalidate>
           <label>Producto
             <select name="producto">
-              <option value="">Todavía no sé / quiero asesoramiento</option>
+              <option value="">Quiero asesoramiento</option>
 {options}
             </select>
           </label>
@@ -285,7 +290,7 @@ def build_home():
           <label>Mensaje
             <textarea name="mensaje" placeholder="Contanos cómo pensás usarlo…"></textarea>
           </label>
-          <button class="btn btn--primary" type="submit">{WA_ICON} Enviar consulta por WhatsApp</button>
+          <button class="btn btn--primary" type="submit">{WA_ICON} Enviar por WhatsApp</button>
           <small>Se abre WhatsApp con tu consulta ya armada.</small>
         </form>
       </div>
@@ -358,7 +363,7 @@ def build_product(p):
         </div>
         <div class="pdp-info">
           <span class="eyebrow">{e(p['category'])}</span>
-          <h1>{e(p['name'])}</h1>
+          <h1>{nb(p['name'])}</h1>
           <p class="sub">{e(p['sub'])}</p>
           <div class="badges"><span class="pill">{e(p['badge'])}</span><span class="pill">Fabricado en Brasil</span></div>
           <p>{e(p['intro'])}</p>

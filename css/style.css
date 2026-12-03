@@ -378,3 +378,100 @@ p { margin: 0 0 1em; }
   .marquee-track { width: auto; flex-wrap: wrap; justify-content: center; }
   html { scroll-behavior: auto; }
 }
+
+/* =========================================================
+   Móvil: más aire entre elementos
+   ========================================================= */
+@media (max-width: 640px) {
+  :root { --gutter: 24px; }
+  body { font-size: 1rem; line-height: 1.7; }
+  p { margin-bottom: 1.15em; }
+
+  .section { padding-block: 88px; }
+  .section-head { margin-bottom: 44px; }
+  .section-head h2, .band h2 { line-height: 1.18; }
+  .eyebrow { margin-bottom: 1.25rem; }
+  h1, h2, h3 { margin-bottom: 0.7em; }
+
+  /* Hero */
+  .hero-inner { padding-block: 72px 168px; }
+  .hero h1 { margin-bottom: 1.1rem; }
+  .hero p.lead { margin-bottom: 2.4rem; line-height: 1.7; }
+  .hero-actions { flex-direction: column; align-items: stretch; gap: 16px; }
+  .hero-actions .btn { width: 100%; }
+  .hero-strip ul { padding: 20px var(--gutter) 22px; gap: 10px 22px; }
+
+  .marquee { padding-block: 26px; }
+  .marquee-track > * { margin-right: 28px; }
+
+  /* Catálogo */
+  .product-grid { gap: 40px; }
+  .card-body { padding: 26px 24px 30px; }
+  .card-cat { margin-bottom: 12px; }
+  .card h3 { margin-bottom: 0.6em; }
+  .card p { margin-bottom: 1.4em; line-height: 1.65; }
+
+  /* Números */
+  .stat { padding: 40px 18px; }
+  .stat b { margin-bottom: 14px; }
+  .stat span { line-height: 1.5; }
+
+  /* Por qué */
+  .features { gap: 52px; }
+  .feature { padding-top: 28px; }
+  .feature .num { margin-bottom: 18px; }
+  .feature p { line-height: 1.7; }
+  .watermark { width: 70vw; top: 3%; right: -12%; }
+
+  /* Banda con foto */
+  .band-inner { padding-block: 96px; }
+
+  /* Compatibilidad */
+  .split { gap: 44px; }
+  .compat-table th, .compat-table td { padding: 15px 16px; }
+  .compat-table td:last-child { white-space: nowrap; }
+  .note { margin-top: 22px; line-height: 1.65; }
+
+  /* Pasos */
+  .steps { gap: 44px; }
+  .steps li { padding-top: 66px; }
+  .steps h3 { margin-bottom: 0.5em; }
+
+  /* Contacto */
+  .contact { gap: 44px; }
+  .form { gap: 22px; padding: 28px 22px; }
+  .form label { gap: 10px; }
+  .form input, .form select, .form textarea { padding: 15px 16px; }
+  .form .btn { width: 100%; }
+
+  /* Footer */
+  .site-footer { padding-block: 72px 32px; }
+  .footer-grid { gap: 48px; padding-bottom: 48px; }
+  .site-footer ul { gap: 14px; }
+  .footer-bottom { padding-top: 28px; gap: 10px; }
+
+  /* Páginas de producto */
+  .crumbs { padding-block: 28px 12px; line-height: 1.6; }
+  .pdp { gap: 36px; padding-bottom: 88px; }
+  .thumbs { gap: 12px; margin-top: 16px; }
+  .pdp-info .sub { margin-bottom: 1.6rem; }
+  .badges { gap: 10px; margin-bottom: 1.8rem; }
+  .pdp-cta { flex-direction: column; gap: 16px; margin: 2rem 0 2.6rem; }
+  .pdp-cta .btn { width: 100%; }
+  .pdp-block { padding-block: 30px; }
+  .pdp-block h2 { margin-bottom: 20px; }
+  .ticks { gap: 14px; }
+  .spec th, .spec td { padding-block: 15px; }
+  .spec th { width: 46%; }
+}
+
+@media (max-width: 640px) {
+  /* Tabla de compatibilidad: cada fila apila modelo y versión */
+  .compat-table thead { display: none; }
+  .compat-table, .compat-table tbody { display: block; }
+  .compat-table tr { display: block; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+  .compat-table tr:last-child { border-bottom: 0; }
+  .compat-table td { display: block; padding: 0; border: 0; }
+  .compat-table td:last-child { white-space: normal; color: var(--ink-soft); font-size: 0.95rem; margin-top: 4px; }
+}
+.nw { white-space: nowrap; }
