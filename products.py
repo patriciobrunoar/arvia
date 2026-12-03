@@ -2,7 +2,7 @@
 """Contenido del sitio de ARVIA (español rioplatense).
 
 Para agregar o editar productos, modificá esta lista y corré `python3 build.py`.
-Fuente de la información inicial: catálogo de Tendaro (Brasil), traducido y adaptado.
+Fuente de la información inicial: catálogo de Tendaro, traducido y adaptado.
 """
 
 # TODO: reemplazar por el número real (formato internacional, sin + ni espacios).

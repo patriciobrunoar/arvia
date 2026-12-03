@@ -1,6 +1,6 @@
 # ARVIA — Nacidos para explorar
 
-Sitio estático (HTML/CSS/JS, sin dependencias) para vender canopys, canopers y racks de caja de acero fabricados en Brasil. Idioma: español rioplatense (es-AR).
+Sitio estático (HTML/CSS/JS, sin dependencias) para vender canopys, canopers y racks de caja de acero. Idioma: español rioplatense (es-AR).
 
 ## Estructura
 - `products.py` — **todo el contenido** (productos, textos, modelos compatibles, número de WhatsApp).

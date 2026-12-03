@@ -112,7 +112,7 @@ def page(*, title, desc, body, root="", og_image="assets/img/canopy-g73.jpg", js
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> {SITE_NAME}. Todos los derechos reservados.</span>
-        <span>Equipamiento de acero fabricado en Brasil.</span>
+        <span>Nacidos para explorar.</span>
       </div>
     </div>
   </footer>
@@ -171,7 +171,7 @@ def build_home():
           <span class="line" aria-hidden="true"><span style="--d:.3s">Nacidos para</span></span>
           <span class="line" aria-hidden="true"><span style="--d:.45s"><em>explorar</em></span></span>
         </h1>
-        <p class="lead fx" style="--d:.7s">Canopys, cúpulas y racks de acero para tu pick-up, fabricados en Brasil. Más espacio, más protección y más aventura en cada viaje.</p>
+        <p class="lead fx" style="--d:.7s">Canopys, cúpulas y racks de acero para tu pick-up. Más espacio, más protección y más aventura en cada viaje.</p>
         <div class="hero-actions fx" style="--d:.9s">
           <a class="btn btn--primary" href="#productos">Ver productos</a>
           <a class="btn btn--ghost btn--light" href="#contacto">Pedir presupuesto</a>
@@ -179,7 +179,7 @@ def build_home():
       </div>
       <a class="scroll-cue" href="#productos" aria-label="Ir a los productos"><span></span></a>
       <div class="hero-strip"><ul>
-        <li>Acero galvanizado</li><li>Diseñado por modelo</li><li>Instalación simple</li><li>Hecho en Brasil</li>
+        <li>Acero galvanizado</li><li>Diseñado por modelo</li><li>Instalación simple</li><li>Listo para la ruta</li>
       </ul></div>
     </section>
 
@@ -218,7 +218,7 @@ def build_home():
         <div class="section-head">
           <span class="eyebrow">Por qué Arvia</span>
           <h2>Construido para resistir. Diseñado para viajar.</h2>
-          <p>Trabajamos con fabricantes brasileños de equipamiento para pick-ups: piezas robustas, bien terminadas y pensadas para cada modelo.</p>
+          <p>Equipamiento de acero para pick-ups: piezas robustas, bien terminadas y pensadas para cada modelo.</p>
         </div>
         <div class="features">
 {why}
@@ -301,7 +301,7 @@ def build_home():
 """
     return page(
         title="ARVIA — Nacidos para explorar | Canopys, cúpulas y racks para pick-ups",
-        desc="Canopys, cúpulas, canopers y racks de caja de acero para pick-ups, fabricados en Brasil. Para Hilux, Ranger, S10, Frontier y Fiat Toro.",
+        desc="Canopys, cúpulas, canopers y racks de caja de acero para pick-ups. Para Hilux, Ranger, S10, Frontier y Fiat Toro.",
         body=body,
         og_image="assets/img/canopy-g72.jpg",
     )
@@ -368,7 +368,7 @@ def build_product(p):
           <span class="eyebrow">{e(p['category'])}</span>
           <h1>{nb(p['name'])}</h1>
           <p class="sub">{e(p['sub'])}</p>
-          <div class="badges"><span class="pill">{e(p['badge'])}</span><span class="pill">Fabricado en Brasil</span></div>
+          <div class="badges"><span class="pill">{e(p['badge'])}</span></div>
           <p>{e(p['intro'])}</p>
           {extra}
           <p class="note"><strong>{e(p['note'])}</strong></p>
