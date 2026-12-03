@@ -36,7 +36,7 @@ def wa_link(text):
     return f"https://wa.me/{WHATSAPP}?text={quote(text)}"
 
 
-def page(*, title, desc, body, root="", og_image="assets/img/canopy-g73.jpg", jsonld=None, current=""):
+def page(*, title, desc, body, root="", og_image="assets/img/canopy-g73.jpg", jsonld=None, current="", wa_msg="Hola! Quiero consultar por los productos de Arvia."):
     nav_items = [
         ("productos", f"{root}index.html#productos", "Productos"),
         ("porque", f"{root}index.html#por-que-arvia", "Por qué Arvia"),
@@ -116,6 +116,9 @@ def page(*, title, desc, body, root="", og_image="assets/img/canopy-g73.jpg", js
       </div>
     </div>
   </footer>
+  <a class="wa-float" href="{wa_link(wa_msg)}" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+    {WA_ICON}<span class="wa-label">Escribinos</span>
+  </a>
   <script>window.ARVIA_WA = "{WHATSAPP}";</script>
   <script src="{root}js/main.js?v={JS_V}" defer></script>
 </body>
@@ -413,6 +416,7 @@ def build_product(p):
         og_image=f"assets/img/{p['image']}",
         jsonld=jsonld,
         current="productos",
+        wa_msg=msg,
     )
 
 
