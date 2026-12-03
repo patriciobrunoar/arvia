@@ -540,13 +540,12 @@ p { margin: 0 0 1em; }
 }
 
 /* Modelos recortados (sin fondo) y teñidos con el cobre de la marca */
-.model-img { position: relative; display: grid; place-items: center; padding: 3% 3% 9%; aspect-ratio: 3 / 2;
+.model-img { position: relative; display: grid; place-items: center; padding: 5%; aspect-ratio: 3 / 2;
   background:
     radial-gradient(70% 55% at 50% 38%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 70%),
     linear-gradient(180deg, #f6eee8 0%, #efe2d8 100%); }
-.model-img::before { content: ""; position: absolute; inset: 0; background: url("../assets/brand/topo.svg") center / 520px; opacity: 0.55; pointer-events: none; }
-.model-img::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: 9%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(30, 29, 27, 0.28), transparent); filter: blur(3px); pointer-events: none; }
-.model-img img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(60, 35, 20, 0.22)); transition: transform 0.6s cubic-bezier(.2, .7, .2, 1); }
+.model-img::before { content: ""; position: absolute; inset: 0; background: url("../assets/brand/topo.svg") center / 520px; opacity: 0.25; pointer-events: none; }
+.model-img img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; transition: transform 0.6s cubic-bezier(.2, .7, .2, 1); }
 .model:hover .model-img img { transform: scale(1.07) translateY(-2px); }
 @media (prefers-reduced-motion: no-preference) {
   .model.reveal .model-img img { transform: translateX(-28px) scale(0.96); opacity: 0; transition: transform 0.9s cubic-bezier(.2, .8, .2, 1) calc(var(--d, 0s) + 0.15s), opacity 0.7s calc(var(--d, 0s) + 0.15s); }
