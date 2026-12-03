@@ -1,0 +1,381 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Genera el sitio estático de ARVIA a partir de products.py.
+
+Uso:  python3 build.py
+Salida: index.html y productos/<slug>.html en la raíz del repo.
+"""
+import html
+import json
+import os
+from urllib.parse import quote
+
+from products import (PRODUCTS, SITE_NAME, STEPS, TAGLINE, WHATSAPP, WHY)
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+e = html.escape
+
+WA_ICON = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.23 8.25c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>')
+
+MENU_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'
+             '<path d="M4 7h16M4 12h16M4 17h16"/></svg>')
+
+
+def wa_link(text):
+    return f"https://wa.me/{WHATSAPP}?text={quote(text)}"
+
+
+def page(*, title, desc, body, root="", og_image="assets/img/canopy-g73.jpg", jsonld=None, current=""):
+    nav_items = [
+        ("productos", f"{root}index.html#productos", "Productos"),
+        ("porque", f"{root}index.html#por-que-arvia", "Por qué Arvia"),
+        ("compat", f"{root}index.html#compatibilidad", "Compatibilidad"),
+        ("contacto", f"{root}index.html#contacto", "Contacto"),
+    ]
+    nav = "\n".join(
+        f'        <a href="{href}"{" aria-current=\"page\"" if key == current else ""}>{label}</a>'
+        for key, href, label in nav_items
+    )
+    ld = f'\n  <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
+    return f"""<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{e(title)}</title>
+  <meta name="description" content="{e(desc)}">
+  <meta name="theme-color" content="#fbf6f3">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="{SITE_NAME}">
+  <meta property="og:title" content="{e(title)}">
+  <meta property="og:description" content="{e(desc)}">
+  <meta property="og:image" content="{root}{og_image}">
+  <link rel="icon" type="image/png" href="{root}assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{root}css/style.css">{ld}
+</head>
+<body>
+  <a class="sr-only" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{root}index.html" aria-label="{SITE_NAME} — inicio">
+        <img class="brand-mark" src="{root}assets/brand/logo-mark.png" alt="" width="56" height="38">
+        <img class="brand-word" src="{root}assets/brand/logo-wordmark.png" alt="{SITE_NAME}" width="122" height="20">
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">{MENU_ICON}</button>
+      <nav class="nav" id="nav" aria-label="Principal">
+{nav}
+        <a class="btn btn--primary btn--sm" href="{wa_link('Hola! Quiero consultar por los productos de Arvia.')}" target="_blank" rel="noopener">{WA_ICON} WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido">
+{body}
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img class="mark" src="{root}assets/brand/logo-mark-light.png" alt="" width="94" height="64">
+          <img class="word" src="{root}assets/brand/logo-wordmark-light.png" alt="{SITE_NAME}" width="158" height="26">
+          <p>{TAGLINE}</p>
+        </div>
+        <div>
+          <h4>Productos</h4>
+          <ul>
+{chr(10).join(f'            <li><a href="{root}productos/{p["slug"]}.html">{e(p["short_name"])}</a></li>' for p in PRODUCTS)}
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="{wa_link('Hola! Quiero consultar por los productos de Arvia.')}" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="{root}index.html#compatibilidad">Compatibilidad</a></li>
+            <li><a href="{root}index.html#contacto">Pedir presupuesto</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> {SITE_NAME}. Todos los derechos reservados.</span>
+        <span>Equipamiento de acero fabricado en Brasil.</span>
+      </div>
+    </div>
+  </footer>
+  <script>window.ARVIA_WA = "{WHATSAPP}";</script>
+  <script src="{root}js/main.js" defer></script>
+</body>
+</html>
+"""
+
+
+def card(p, root=""):
+    return f"""        <a class="card reveal" href="{root}productos/{p['slug']}.html">
+          <div class="card-img">
+            <img src="{root}assets/img/{p['image']}" alt="{e(p['gallery'][0][1])}" loading="lazy" width="800" height="600">
+            <span class="tag">{e(p['badge'])}</span>
+          </div>
+          <div class="card-body">
+            <span class="card-cat">{e(p['category'])}</span>
+            <h3>{e(p['name'])}</h3>
+            <p>{e(p['card_text'])}</p>
+            <span class="card-link">Ver detalle</span>
+          </div>
+        </a>"""
+
+
+def build_home():
+    canopy = PRODUCTS[0]
+    cards = "\n".join(card(p) for p in PRODUCTS)
+    why = "\n".join(
+        f'        <div class="feature reveal"><span class="num">0{i}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>'
+        for i, (t, d) in enumerate(WHY, 1)
+    )
+    steps = "\n".join(f'        <li class="reveal"><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in STEPS)
+    rows = "\n".join(
+        f'          <tr><td>{e(m)}</td><td>{e(v.split(" · ")[0])}{" <span class=pill>" + e(v.split(" · ")[1]) + "</span>" if " · " in v else ""}</td></tr>'
+        for m, v in canopy["models"]
+    )
+    options = "\n".join(f'          <option>{e(p["name"])}</option>' for p in PRODUCTS)
+    body = f"""
+    <section class="hero">
+      <div class="hero-media"><img src="assets/img/canopy-g72.jpg" alt="Pick-up con canopy de acero y carpa de techo, puertas laterales abiertas" fetchpriority="high"></div>
+      <div class="container hero-inner">
+        <span class="eyebrow">Canopys · Carpas de techo · Racks</span>
+        <h1>Nacidos para <em>explorar</em></h1>
+        <p class="lead">Canopys, cúpulas y racks de acero para tu pick-up, fabricados en Brasil. Más espacio, más protección y más aventura en cada viaje.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#productos">Ver productos</a>
+          <a class="btn btn--ghost btn--light" href="#contacto">Pedir presupuesto</a>
+        </div>
+      </div>
+      <div class="hero-strip"><ul>
+        <li>Acero galvanizado</li><li>A medida por modelo</li><li>Instalación simple</li><li>Hecho en Brasil</li>
+      </ul></div>
+    </section>
+
+    <section class="section" id="productos">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Catálogo</span>
+          <h2>Equipá tu pick-up para la ruta</h2>
+          <p>Canopys, canopers y racks de caja: fabricados en acero, pensados para viajar y acampar.</p>
+        </div>
+        <div class="product-grid">
+{cards}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="por-que-arvia">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Por qué Arvia</span>
+          <h2>Construido para resistir. Diseñado para viajar.</h2>
+          <p>Trabajamos con fabricantes brasileños de equipamiento para pick-ups: piezas robustas, bien terminadas y pensadas para cada modelo.</p>
+        </div>
+        <div class="features">
+{why}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="compatibilidad">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Compatibilidad</span>
+          <h2 style="font-size:clamp(1.9rem,4vw,2.9rem)">Canopy a medida para tu modelo</h2>
+          <p style="color:var(--ink-soft)">Cada canopy se proyecta de forma individual. Estos son los modelos disponibles hoy:</p>
+          <table class="compat-table">
+            <thead><tr><th>Modelo</th><th>Versión / años</th></tr></thead>
+            <tbody>
+{rows}
+            </tbody>
+          </table>
+          <p class="note">¿No ves tu pick-up? Consultanos: sumamos modelos según la demanda. Confirmamos la compatibilidad con tu versión antes de fabricar.</p>
+        </div>
+        <div class="split-media reveal"><img src="assets/img/canopy-4.jpg" alt="Toyota Hilux con canopy de acero y puerta trasera levantada" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="como-comprar">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Cómo comprar</span>
+          <h2>De tu consulta a la ruta</h2>
+        </div>
+        <ol class="steps">
+{steps}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="container contact">
+        <div>
+          <span class="eyebrow">Contacto</span>
+          <h2 style="font-size:clamp(1.9rem,4vw,2.9rem)">Contanos qué necesitás</h2>
+          <p style="color:var(--ink-soft)">Completá los datos de tu pick-up y te respondemos por WhatsApp con la información y el presupuesto.</p>
+          <p><a class="btn btn--primary" href="{wa_link('Hola! Quiero consultar por los productos de Arvia.')}" target="_blank" rel="noopener">{WA_ICON} Escribinos por WhatsApp</a></p>
+        </div>
+        <form class="form" id="consulta" novalidate>
+          <label>Producto
+            <select name="producto">
+              <option value="">Todavía no sé / quiero asesoramiento</option>
+{options}
+            </select>
+          </label>
+          <div class="row">
+            <label>Marca y modelo
+              <input name="modelo" type="text" placeholder="Ej.: Toyota Hilux" autocomplete="off">
+            </label>
+            <label>Año / versión
+              <input name="anio" type="text" placeholder="Ej.: 2018 cabina doble" autocomplete="off">
+            </label>
+          </div>
+          <label>Nombre
+            <input name="nombre" type="text" autocomplete="name">
+          </label>
+          <label>Mensaje
+            <textarea name="mensaje" placeholder="Contanos cómo pensás usarlo…"></textarea>
+          </label>
+          <button class="btn btn--primary" type="submit">{WA_ICON} Enviar consulta por WhatsApp</button>
+          <small>Se abre WhatsApp con tu consulta ya armada.</small>
+        </form>
+      </div>
+    </section>
+"""
+    return page(
+        title="ARVIA — Nacidos para explorar | Canopys, cúpulas y racks para pick-ups",
+        desc="Canopys, cúpulas, canopers y racks de caja de acero para pick-ups, fabricados en Brasil. Hechos a medida para Hilux, Ranger, S10, Frontier y Fiat Toro.",
+        body=body,
+        og_image="assets/img/canopy-g72.jpg",
+    )
+
+
+def build_product(p):
+    root = "../"
+    gallery = p["gallery"]
+    thumbs = "\n".join(
+        f'          <button class="thumb" type="button" data-src="{root}assets/img/{src}" data-alt="{e(alt)}" aria-label="{e(alt)}"{" aria-current=\"true\"" if i == 0 else ""}>'
+        f'<img src="{root}assets/img/{src}" alt="" loading="lazy" width="160" height="160"></button>'
+        for i, (src, alt) in enumerate(gallery)
+    )
+    li = lambda items: "\n".join(f"            <li>{e(x)}</li>" for x in items)
+    specs = "\n".join(f"            <tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in p["specs"])
+    options = ""
+    if p["options"]:
+        options = f"""
+        <div class="pdp-block">
+          <h2>{e(p['options_title'])}</h2>
+          <ul class="ticks">
+{li(p['options'])}
+          </ul>
+        </div>"""
+    models = ""
+    if p["models"]:
+        items = "\n".join(
+            f"            <li><strong>{e(m)}</strong> <small>{e(v)}</small></li>" for m, v in p["models"]
+        )
+        models = f"""
+        <div class="pdp-block">
+          <h2>Vehículos disponibles</h2>
+          <ul class="ticks models">
+{items}
+          </ul>
+          <p class="note">Consultanos por la compatibilidad con tu versión exacta antes de pedir.</p>
+        </div>"""
+    extra = f"<p>{e(p['extra'])}</p>" if p.get("extra") else ""
+    related = [q for q in PRODUCTS if q["slug"] != p["slug"]]
+    rel_cards = "\n".join(card(q, root) for q in related)
+    msg = f"Hola! Quiero consultar por el producto «{p['name']}» de Arvia."
+    jsonld = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": p["name"],
+        "description": p["intro"],
+        "image": [f"assets/img/{s}" for s, _ in gallery[:3]],
+        "brand": {"@type": "Brand", "name": SITE_NAME},
+        "category": p["category"],
+    }
+    body = f"""
+    <div class="container">
+      <nav class="crumbs" aria-label="Migas de pan">
+        <a href="{root}index.html">Inicio</a><span aria-hidden="true">/</span><a href="{root}index.html#productos">Productos</a><span aria-hidden="true">/</span>{e(p['short_name'])}
+      </nav>
+      <div class="pdp">
+        <div class="gallery">
+          <div class="gallery-main"><img id="gallery-main" src="{root}assets/img/{gallery[0][0]}" alt="{e(gallery[0][1])}" width="1200" height="900"></div>
+          <div class="thumbs" role="group" aria-label="Galería de fotos">
+{thumbs}
+          </div>
+        </div>
+        <div class="pdp-info">
+          <span class="eyebrow">{e(p['category'])}</span>
+          <h1>{e(p['name'])}</h1>
+          <p class="sub">{e(p['sub'])}</p>
+          <div class="badges"><span class="pill">{e(p['badge'])}</span><span class="pill">Fabricado en Brasil</span></div>
+          <p>{e(p['intro'])}</p>
+          {extra}
+          <p class="note"><strong>{e(p['note'])}</strong></p>
+          <div class="pdp-cta">
+            <a class="btn btn--primary" href="{wa_link(msg)}" target="_blank" rel="noopener">{WA_ICON} Consultar precio y plazo</a>
+            <a class="btn btn--ghost" href="{root}index.html#contacto">Pedir presupuesto</a>
+          </div>
+
+          <div class="pdp-block">
+            <h2>A quién se destina</h2>
+            <ul class="ticks">
+{li(p['audience'])}
+            </ul>
+          </div>
+          <div class="pdp-block">
+            <h2>Características</h2>
+            <ul class="ticks">
+{li(p['features'])}
+            </ul>
+          </div>
+          <div class="pdp-block">
+            <h2>Especificaciones</h2>
+            <table class="spec">
+{specs}
+            </table>
+          </div>{options}{models}
+        </div>
+      </div>
+    </div>
+
+    <section class="section related">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Seguí explorando</span><h2>Otros productos</h2></div>
+        <div class="product-grid">
+{rel_cards}
+        </div>
+      </div>
+    </section>
+"""
+    return page(
+        title=f"{p['name']} | {SITE_NAME}",
+        desc=f"{p['sub']} {p['card_text']}",
+        body=body,
+        root=root,
+        og_image=f"assets/img/{p['image']}",
+        jsonld=jsonld,
+        current="productos",
+    )
+
+
+def write(path, content):
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(content)
+    print("escrito", path)
+
+
+if __name__ == "__main__":
+    write("index.html", build_home())
+    for p in PRODUCTS:
+        write(f"productos/{p['slug']}.html", build_product(p))
