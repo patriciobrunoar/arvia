@@ -30,10 +30,10 @@ PRODUCTS = [
         "note": "Consultanos disponibilidad y modelos. Confirmamos la compatibilidad con tu pick-up.",
         "image": "canopy-g73.jpg",
         "gallery": [
-            ("canopy-g73.jpg", "Canopy de acero color arena con carpa de techo, puertas laterales abiertas"),
+            ("canopy-g73.jpg", "Canopy de acero color arena con las puertas laterales abiertas"),
             ("canopy-g55.jpg", "Vista trasera del canopy instalado sobre una pick-up blanca"),
             ("canopy-g72.jpg", "Puertas laterales altas abiertas con organizador interno"),
-            ("canopy-g56.jpg", "Canopy con carpa de techo, vista trasera tres cuartos"),
+            ("canopy-g56.jpg", "Canopy de acero, vista trasera tres cuartos"),
             ("canopy-0.jpg", "Canopy negro con panel lateral perforado en Toyota Hilux"),
             ("canopy-4.jpg", "Canopy con puerta trasera levantada en Hilux cabina doble"),
             ("canopy-7.jpg", "Canopy con ambas puertas laterales abiertas"),
@@ -82,24 +82,24 @@ PRODUCTS = [
         "slug": "canoper-160",
         "name": "Canoper 160",
         "short_name": "Canoper 160",
-        "category": "Canopers · Carpas de techo",
+        "category": "Canopers · Campers",
         "badge": "Disponible",
-        "card_text": "Canopy y camper en un solo equipo: carpa de techo rígida de acero para la caja de tu pick-up.",
+        "card_text": "Canopy y camper en un solo equipo: estructura rígida de acero para la caja de tu pick-up.",
         "sub": "Canopy y camper en un solo equipo: tu pick-up lista para acampar.",
         "intro": (
-            "El Canoper 160 combina la protección de un canopy con una carpa de techo rígida que se "
+            "El Canoper 160 combina la protección de un canopy con un módulo camper rígido que se "
             "monta sobre la caja. Estructura de acero galvanizado, tres puertas de acceso y cierres "
             "herméticos para viajar liviano y acampar donde quieras."
         ),
         "note": "Consultanos disponibilidad, plazos de entrega y formas de pago.",
         "image": "canoper-1.jpg",
         "gallery": [
-            ("canoper-1.jpg", "Canoper 160 con la carpa desplegada sobre una pick-up blanca"),
+            ("canoper-1.jpg", "Canoper 160 desplegado sobre una pick-up blanca"),
             ("canoper-4.jpg", "Canoper 160 visto desde atrás con puerta trasera abierta"),
             ("canoper-5.jpg", "Canoper 160 instalado en una pick-up mediana"),
-            ("canoper-3.jpg", "Ingreso a la carpa desde el interior de la caja"),
+            ("canoper-3.jpg", "Ingreso al camper desde el interior de la caja"),
             ("canoper-6.jpg", "Detalle de las puertas y los cierres del Canoper"),
-            ("canoper-2.jpg", "Interior acolchado de la carpa"),
+            ("canoper-2.jpg", "Interior acolchado del camper"),
         ],
         "audience": [
             "Pick-ups medianas",
@@ -110,13 +110,13 @@ PRODUCTS = [
             "Fabricación en acero 1020 galvanizado",
             "Puertas laterales altas que facilitan el acceso al interior de la caja",
             "Fácil instalación",
-            "Ingreso a la carpa por dentro de la caja o por el lado exterior",
+            "Ingreso al módulo camper por dentro de la caja o por el lado exterior",
             "Fijación en los puntos originales de la camioneta",
         ],
         "specs": [
             ("Peso", "330 kg"),
             ("Altura total (cerrado)", "1350 mm desde la base de la caja"),
-            ("Tamaño total de la carpa", "240 × 160 cm"),
+            ("Tamaño total del módulo", "240 × 160 cm"),
             ("Puertas", "3: dos laterales tipo ala de gaviota y una trasera con apertura lateral"),
             ("Cierres", "Herméticos"),
             ("Material", "Acero 1020 galvanizado"),
@@ -131,7 +131,7 @@ PRODUCTS = [
         "short_name": "Rack Fiat Toro",
         "category": "Racks de caja",
         "badge": "Para Fiat Toro",
-        "card_text": "Rack de acero galvanizado hecho a medida para la Fiat Toro, ideal para carpas de techo.",
+        "card_text": "Rack de acero galvanizado hecho a medida para la Fiat Toro, ideal para viajar y transportar equipo.",
         "sub": "Robusto, galvanizado y hecho a medida para tu Fiat Toro.",
         "intro": (
             "El rack de caja para Fiat Toro es el accesorio ideal para quien busca practicidad, "
@@ -141,7 +141,7 @@ PRODUCTS = [
         ),
         "extra": (
             "Hecho a medida para el modelo, se adapta a la caja de la Toro y ofrece seguridad en el "
-            "transporte de distintas cargas. Sirve para instalar una carpa de techo, ampliar la "
+            "transporte de distintas cargas. Sirve para ampliar la "
             "capacidad de carga o usarlo como portaequipajes para equipos de camping y materiales de trabajo."
         ),
         "note": "Consultanos disponibilidad. Es una pieza específica para la Fiat Toro.",
@@ -149,12 +149,12 @@ PRODUCTS = [
         "gallery": [
             ("toro-3.jpg", "Detalle del rack de caja instalado en una Fiat Toro"),
             ("toro-4.jpg", "Estructura del rack con el logo Toro grabado"),
-            ("toro-1.jpg", "Rack de caja sosteniendo una carpa de techo"),
+            ("toro-1.jpg", "Rack de caja instalado, vista trasera"),
             ("toro-2.jpg", "Render 3D de la estructura del rack"),
         ],
         "audience": [
             "Propietarios de Fiat Toro",
-            "Quienes quieren instalar una carpa de techo",
+            "Quienes necesitan un portaequipajes sólido en la caja",
             "Quienes necesitan ampliar la capacidad de carga para camping o trabajo",
         ],
         "features": [
@@ -162,7 +162,7 @@ PRODUCTS = [
             "Montaje robusto",
             "Tornillos de acero inoxidable",
             "Pintura electrostática",
-            "Desarrollado para el transporte de carpas de techo",
+            "Desarrollado para el transporte de equipos y cargas",
             "Hecho a medida para la Fiat Toro",
         ],
         "specs": [
@@ -170,7 +170,7 @@ PRODUCTS = [
             ("Material", "Acero carbono galvanizado"),
             ("Terminación", "Pintura electrostática"),
             ("Tornillería", "Acero inoxidable"),
-            ("Uso", "Carpas de techo, camping y carga general"),
+            ("Uso", "Camping, viajes y carga general"),
         ],
         "options_title": None,
         "options": [],
@@ -183,7 +183,7 @@ PRODUCTS = [
         "category": "Racks de caja",
         "badge": "Pick-ups medianas",
         "card_text": "Rack alto de acero galvanizado con capacidad de 150 kg dinámicos y 360 kg estáticos.",
-        "sub": "Rack robusto y fácil de instalar, pensado para carpas de techo.",
+        "sub": "Rack robusto y fácil de instalar para tu pick-up.",
         "intro": (
             "Rack de caja alto para pick-ups medianas con carrocería sobre chasis. Un sistema de "
             "encastres, cerchas y barras de refuerzo ayuda a distribuir mejor el peso. "
@@ -199,12 +199,12 @@ PRODUCTS = [
         "audience": [
             "Pick-ups medianas con carrocería sobre chasis",
             "Quienes necesitan un rack robusto y fácil de instalar",
-            "Quienes viajan con carpa de techo",
+            "Quienes viajan y necesitan más capacidad de carga",
         ],
         "features": [
             "Fabricación en acero carbono galvanizado con pintura electrostática",
             "Sistema de encastres, cerchas y barras de refuerzo para distribuir mejor el peso",
-            "Pensado para usar con carpas de techo",
+            "Pensado para viajes y transporte de equipos",
         ],
         "specs": [
             ("Capacidad dinámica", "150 kg"),
@@ -225,7 +225,7 @@ WHY = [
     ("Acero galvanizado", "Estructuras de acero con tratamiento galvanizado y pintura electrostática, pensadas para durar y resistir la oxidación."),
     ("A medida de tu pick-up", "Piezas diseñadas por modelo de pick-up para que encastren como corresponde."),
     ("Instalación simple", "Fijación en los puntos originales de la camioneta, sin vueltas."),
-    ("Listo para la aventura", "Canopys, carpas de techo y racks que trabajan juntos: más espacio, más protección, más kilómetros."),
+    ("Listo para la aventura", "Canopys, campers y racks que trabajan juntos: más espacio, más protección, más kilómetros."),
 ]
 
 STEPS = [

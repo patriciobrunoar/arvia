@@ -163,10 +163,10 @@ def build_home():
     options = "\n".join(f'          <option>{e(p["name"])}</option>' for p in PRODUCTS)
     body = f"""
     <section class="hero">
-      <div class="hero-media" data-parallax="0.22"><img src="assets/img/canopy-g72.jpg" alt="Pick-up con canopy de acero y carpa de techo, puertas laterales abiertas" fetchpriority="high"></div>
+      <div class="hero-media" data-parallax="0.22"><img src="assets/img/canopy-g72.jpg" alt="Pick-up con canopy de acero con las puertas laterales abiertas" fetchpriority="high"></div>
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-inner" data-hero-content>
-        <span class="eyebrow fx" style="--d:.15s">Canopys · Carpas de techo · Racks</span>
+        <span class="eyebrow fx" style="--d:.15s">Canopys · Campers · Racks</span>
         <h1 aria-label="Nacidos para explorar">
           <span class="line" aria-hidden="true"><span style="--d:.3s">Nacidos para</span></span>
           <span class="line" aria-hidden="true"><span style="--d:.45s"><em>explorar</em></span></span>
@@ -185,8 +185,8 @@ def build_home():
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Nacidos para explorar</span><i>◆</i><span class="o">Canopys</span><i>◆</i><span>Carpas de techo</span><i>◆</i><span class="o">Racks de caja</span><i>◆</i>
-        <span>Nacidos para explorar</span><i>◆</i><span class="o">Canopys</span><i>◆</i><span>Carpas de techo</span><i>◆</i><span class="o">Racks de caja</span><i>◆</i>
+        <span>Nacidos para explorar</span><i>◆</i><span class="o">Canopys</span><i>◆</i><span>Campers</span><i>◆</i><span class="o">Racks de caja</span><i>◆</i>
+        <span>Nacidos para explorar</span><i>◆</i><span class="o">Canopys</span><i>◆</i><span>Campers</span><i>◆</i><span class="o">Racks de caja</span><i>◆</i>
       </div>
     </div>
 
